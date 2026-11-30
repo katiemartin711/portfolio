@@ -9,7 +9,7 @@ export function Skills() {
       <div className="section-body">
         <div className="table-wrap">
           <table className="skills-table">
-            <caption className="sr-only">Tools and technologies by category</caption>
+            <caption className="sr-only">Skills grouped by the work they support</caption>
             <thead>
               <tr>
                 <th scope="col">Category</th>

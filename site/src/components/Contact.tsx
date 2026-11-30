@@ -8,8 +8,8 @@ export function Contact() {
       </div>
       <div className="section-body">
         <p>
-          I'm actively looking for data analyst and software development roles and would love
-          to connect.
+          I'm looking for roles where I can build, analyze, automate, and help people use
+          technology well. I would love to connect.
         </p>
         <ul className="contact-list">
           <li>

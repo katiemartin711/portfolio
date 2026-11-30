@@ -200,9 +200,16 @@ a:hover {
 }
 
 .lede {
-  max-width: 38rem;
-  font-size: 1.25rem;
-  line-height: 1.45;
+  max-width: 40rem;
+  margin-bottom: 0.35rem;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.areas {
+  max-width: 40rem;
+  margin-top: 0;
   color: var(--ink-soft);
 }
 
@@ -322,6 +329,27 @@ a:hover {
   margin: 0.35rem 0;
 }
 
+.work-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.15rem;
+  max-width: var(--measure);
+}
+
+.work-list h4 {
+  margin: 0 0 0.15rem;
+  font-family: var(--serif);
+  font-weight: 560;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.work-list p {
+  margin: 0;
+}
+
 .table-wrap {
   overflow-x: auto;
   margin-top: 0.6rem;
@@ -420,6 +448,71 @@ tbody tr:last-child td {
   margin-top: 0;
   font-size: 1.15rem;
   color: var(--ink-soft);
+}
+
+.project-browser {
+  position: relative;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+}
+
+.filters label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filters label:hover {
+  border-color: var(--ink);
+}
+
+#lane-all:checked ~ .filters label[for="lane-all"],
+#lane-data:checked ~ .filters label[for="lane-data"],
+#lane-apps:checked ~ .filters label[for="lane-apps"],
+#lane-ai:checked ~ .filters label[for="lane-ai"],
+#lane-teaching:checked ~ .filters label[for="lane-teaching"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #f7f4ee;
+}
+
+#lane-all:focus-visible ~ .filters label[for="lane-all"],
+#lane-data:focus-visible ~ .filters label[for="lane-data"],
+#lane-apps:focus-visible ~ .filters label[for="lane-apps"],
+#lane-ai:focus-visible ~ .filters label[for="lane-ai"],
+#lane-teaching:focus-visible ~ .filters label[for="lane-teaching"] {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+#lane-data:checked ~ .project-list .project-card:not([data-lanes~="data"]),
+#lane-data:checked ~ .cases .case:not([data-lanes~="data"]),
+#lane-apps:checked ~ .project-list .project-card:not([data-lanes~="apps"]),
+#lane-apps:checked ~ .cases .case:not([data-lanes~="apps"]),
+#lane-ai:checked ~ .project-list .project-card:not([data-lanes~="ai"]),
+#lane-ai:checked ~ .cases .case:not([data-lanes~="ai"]),
+#lane-teaching:checked ~ .project-list .project-card:not([data-lanes~="teaching"]),
+#lane-teaching:checked ~ .cases .case:not([data-lanes~="teaching"]) {
+  display: none;
 }
 
 .project-list {
@@ -836,8 +929,14 @@ blockquote p {
   .menu-toggle,
   .actions,
   .card-links,
+  .filters,
   .back {
     display: none;
+  }
+
+  .project-card,
+  .case {
+    display: block !important;
   }
 
   .site-header {

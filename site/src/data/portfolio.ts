@@ -1,54 +1,68 @@
 export const profile = {
   name: "Katie Martin",
-  role: "Data analyst & software developer",
-  lede: "10 years turning data into decisions — now building the dashboards, data pipelines, and apps that make those decisions easier.",
+  headline: "I build tools, explain them clearly, and help people actually use them.",
+  areas:
+    "Data and dashboards, web and mobile apps, AI tools and automation, and training and enablement.",
   location: "Hutto, TX",
-  availability: "Open to remote",
+  availability: "Open to remote, full-time",
   email: "katherine.anne.martin711@gmail.com",
   resume:
     "https://drive.google.com/file/d/12h9mW77qHFrYP7Gl7GsRyZk2lQ8vV9RE/view?usp=drivesdk",
   github: "https://github.com/katiemartin711",
   linkedin: "https://www.linkedin.com/in/katie-martin-43628028/",
-  hiringNote:
-    "Open to full-time opportunities in data analytics, business intelligence, reporting, and frontend/mobile development.",
+  hiringNote: "Open to remote, full-time roles.",
   about: [
-    "I spent 10 years teaching — middle school science and social studies, plus 1st and 4th grade — and the whole time, I was doing analytics. In education, we call it data-driven instruction: collecting assessment data, spotting trends, identifying which students need intervention, and building action plans around what the numbers tell us. I've always been the teacher who wanted to visualize the data, not just read a report.",
-    "Now I'm making it official. I'm moving into data analytics and software development full-time: taking messy, complex data and turning it into clear visuals, confident decisions, and tools people actually use — from dashboards to mobile apps.",
+    "I've taught for about 10 years, and I still do. I am a middle school science teacher and PLC Lead at Hutto ISD, and I have also taught middle school social studies, plus 1st and 4th grade. A lot of that work is problem solving with data. In schools we call it data-driven instruction: collecting assessment results, spotting who needs a different next step, and turning the numbers into a plan people can follow.",
+    "I build software at the same time. I am a part-time Software Engineer at Athletic Insights, doing QA and app development on a mobile fitness app. Before that I was a Software Engineer Contractor at Polygrok, triaging bugs and writing end-to-end tests.",
+    "When Hutto ISD rolled out MagicSchool AI, there was no training. I figured out the custom chatbot feature, then built an AI tutor that quizzes students, evaluates open-ended responses, and gives real-time feedback. I trained coworkers on it and shared my prompt and system instructions so they could use the same approach.",
   ],
   strengths: [
-    "A decade of experience using data to drive real outcomes",
-    "A passion for visualization — making patterns visible and understandable",
-    "Strong communication skills honed from explaining complex ideas to 13-year-olds (and their parents)",
-    "A systematic, action-oriented approach: insights are only useful if they lead somewhere",
+    {
+      title: "Problem solving",
+      detail:
+        "I anticipate student misconceptions, and I can spot where a lab might go wrong before it does. I write clear, concise instructions.",
+    },
+    {
+      title: "Explaining technical things clearly",
+      detail:
+        "I am great at talking with people and explaining technical concepts out loud. I lead my PLC and walk coworkers through new tools.",
+    },
+    {
+      title: "Building with AI",
+      detail:
+        "I built a MagicSchool AI tutor that quizzes students, evaluates open-ended responses, and gives real-time feedback. When I code, I use AI to handle syntax for basic functions: I describe the structure and the function I need, then I test the output thoroughly before I commit it.",
+    },
+    {
+      title: "Testing like a user",
+      detail:
+        "At Athletic Insights I do manual and exploratory UX testing. At Polygrok I wrote Maestro YAML end-to-end tests.",
+    },
   ],
 };
 
 export const skills: { category: string; tools: string }[] = [
   {
-    category: "SQL",
-    tools: "PostgreSQL · SQLite — joins, CTEs, aggregations, window functions",
-  },
-  { category: "Data visualization", tools: "Tableau · Power BI" },
-  {
-    category: "Spreadsheets",
-    tools: "Advanced Excel — SUMIFS/COUNTIFS, dynamic charts",
-  },
-  {
-    category: "Python",
-    tools: "pandas · matplotlib · seaborn · Jupyter Notebooks",
-  },
-  {
-    category: "Mobile & frontend",
-    tools: "React Native (Expo) · React · TypeScript/JavaScript · Swift · Kotlin",
-  },
-  {
-    category: "Data & testing",
+    category: "Analyze",
     tools:
-      "SQLite · Maestro E2E automation · exploratory/regression testing · Git/GitHub · Jira · CI/CD via GitHub pipelines",
+      "SQL (PostgreSQL, SQLite; joins, CTEs, aggregations, window functions) · Excel (SUMIFS, COUNTIFS, dynamic charts) · Python (pandas, matplotlib, seaborn, Jupyter) · Tableau · Power\u00A0BI",
   },
   {
-    category: "Core skills",
-    tools: "Data storytelling · Pattern recognition · Dashboard design · Action planning",
+    category: "Build",
+    tools:
+      "React · React Native (Expo) · TypeScript/JavaScript · SQLite · small amounts of Swift and Kotlin",
+  },
+  {
+    category: "Automate with AI",
+    tools: "Custom AI chatbots · prompt and system-instruction design · AI-assisted coding",
+  },
+  {
+    category: "Test",
+    tools:
+      "Maestro E2E · exploratory and regression testing · Jira · Git/GitHub · worked with CI/CD via GitHub pipelines",
+  },
+  {
+    category: "Communicate and train",
+    tools: "Curriculum design · PLC leadership · technical explanation · documentation",
   },
 ];
 
@@ -97,11 +111,22 @@ export type Section = {
   bullets?: string[];
   table?: { headers: string[]; rows: string[][] };
 };
+export const projectLanes = [
+  { id: "all", label: "All" },
+  { id: "data", label: "Data" },
+  { id: "apps", label: "Apps" },
+  { id: "ai", label: "AI & Automation" },
+  { id: "teaching", label: "Teaching Tools" },
+] as const;
+
+export type ProjectLane = Exclude<(typeof projectLanes)[number]["id"], "all">;
+
 export type Project = {
   id: string;
   number: string;
   title: string;
   kind: string;
+  lanes: ProjectLane[];
   summary: string;
   tags: string[];
   stats: Stat[];
@@ -120,6 +145,7 @@ export const projects: Project[] = [
     number: "01",
     title: "Telco Customer Churn & Retention Analysis",
     kind: "Analytics",
+    lanes: ["data"],
     summary:
       "An end-to-end data analytics project examining 7,043 customer records to identify churn drivers, isolate high-risk subscriber segments, and deliver actionable retention strategies using PostgreSQL and Tableau.",
     tags: ["PostgreSQL", "Tableau", "SQL"],
@@ -246,6 +272,7 @@ export const projects: Project[] = [
     number: "02",
     title: "Coffee Shop Sales & Operations",
     kind: "Analytics",
+    lanes: ["data"],
     summary:
       "An interactive, executive-ready performance dashboard in Google Sheets for a multi-location coffee chain. It unifies raw transactional data across revenue, foot traffic, product categories, and store locations so leadership can see operations in one place.",
     tags: ["Google Sheets", "Pivot tables", "Dashboard design"],
@@ -294,6 +321,7 @@ export const projects: Project[] = [
     number: "03",
     title: "DataCo Supply Chain & Fulfillment Performance Dashboard",
     kind: "Analytics",
+    lanes: ["data"],
     summary:
       "An executive-facing Power BI project evaluating operational logistics, delivery bottlenecks, and lead-time delays across 180,519 global fulfillment records. A star schema and DAX measures turn raw transaction logs into supply chain intelligence.",
     tags: ["Power BI", "Python", "DAX"],
@@ -347,6 +375,7 @@ export const projects: Project[] = [
     number: "04",
     title: "KetoKind — Keto & Carnivore Diet Coach",
     kind: "Software",
+    lanes: ["apps"],
     summary:
       "A keto and carnivore diet logging app for iOS and Android. The headline feature is plain-English meal logging: type what you ate instead of searching a food database.",
     tags: [
@@ -427,6 +456,7 @@ export const projects: Project[] = [
     number: "05",
     title: "The Roaring Market — 1920s Stock Market Simulation",
     kind: "Software",
+    lanes: ["apps", "teaching"],
     summary:
       "A classroom stock-market simulation set in the Roaring Twenties. Students start with $100, trade through yearly newspaper events from 1920–1929, experiment with margin buying, and live through the 1929 crash — then take home a printable certificate.",
     tags: ["React", "JavaScript", "GitHub Pages"],
@@ -485,6 +515,38 @@ export const projects: Project[] = [
           "The entire game is a single self-contained HTML file (React UMD + Babel via CDN), so a teacher can open and run it with no tooling.",
           "All game state persists in localStorage — no server, no accounts, no data collection.",
           "Hosted on GitHub Pages, so teachers can share the live link directly with students.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "magicschool",
+    number: "06",
+    title: "MagicSchool AI Tutor",
+    kind: "AI & Automation",
+    lanes: ["ai", "teaching"],
+    summary:
+      "When Hutto ISD rolled out MagicSchool AI with no training, I figured out the custom chatbot feature and built an AI tutor for my students. It quizzes them, evaluates open-ended responses, and gives real-time feedback. I then trained coworkers and shared the prompt and system instructions.",
+    tags: ["Custom chatbot", "Prompt design", "System instructions"],
+    stats: [],
+    links: [],
+    sections: [
+      {
+        heading: "The problem",
+        paragraphs: [
+          "Hutto ISD rolled out MagicSchool AI without training on how to use it. Teachers had a new district tool and no guidance on the custom chatbot feature.",
+        ],
+      },
+      {
+        heading: "What I built",
+        paragraphs: [
+          "I figured out the custom chatbot feature on my own and built an AI tutor for my classes. Students take quizzes in it. The tutor evaluates open-ended responses and gives real-time feedback.",
+        ],
+      },
+      {
+        heading: "Helping other teachers use it",
+        paragraphs: [
+          "After it worked with my students, I trained coworkers on the tool and shared my prompt and system instructions so they could set up a tutor of their own.",
         ],
       },
     ],
