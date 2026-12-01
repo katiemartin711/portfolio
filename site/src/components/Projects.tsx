@@ -1,5 +1,6 @@
+import { useEffect, useRef } from "react";
 import type { OutLink, Project, Section } from "../data/portfolio";
-import { projects } from "../data/portfolio";
+import { projectLanes, projects } from "../data/portfolio";
 
 function ExternalAnchor({ link }: { link: OutLink }) {
   const external = link.href.startsWith("http");
@@ -60,7 +61,7 @@ function CaseSection({ section }: { section: Section }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project-card">
+    <article className="project-card" data-lanes={project.lanes.join(" ")}>
       <div className="card-top">
         <span className="number">{project.number}</span>
         <span className="kind">{project.kind}</span>
@@ -98,20 +99,27 @@ function ProjectCard({ project }: { project: Project }) {
 
 function CaseStudy({ project }: { project: Project }) {
   return (
-    <article id={project.id} className="case" aria-labelledby={`${project.id}-title`}>
+    <article
+      id={project.id}
+      className="case"
+      data-lanes={project.lanes.join(" ")}
+      aria-labelledby={`${project.id}-title`}
+    >
       <header className="case-header">
         <p className="eyebrow">
           {project.number} · {project.kind}
         </p>
         <h3 id={`${project.id}-title`}>{project.title}</h3>
         <p className="summary">{project.summary}</p>
-        <ul className="link-row">
-          {project.links.map((link) => (
-            <li key={link.href}>
-              <ExternalAnchor link={link} />
-            </li>
-          ))}
-        </ul>
+        {project.links.length ? (
+          <ul className="link-row">
+            {project.links.map((link) => (
+              <li key={link.href}>
+                <ExternalAnchor link={link} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </header>
       {project.sections.map((section) => (
         <CaseSection key={section.heading} section={section} />
@@ -148,6 +156,33 @@ function CaseStudy({ project }: { project: Project }) {
 }
 
 export function Projects() {
+  const browserRef = useRef<HTMLFieldSetElement>(null);
+
+  useEffect(() => {
+    const browser = browserRef.current;
+    if (!browser) return;
+    const status = browser.querySelector<HTMLElement>("[data-filter-status]");
+    const onChange = () => {
+      const selected = browser.querySelector<HTMLInputElement>(
+        "input[name='project-lane']:checked",
+      );
+      const lane = selected?.value ?? "all";
+      const cards = [...browser.querySelectorAll<HTMLElement>(".project-card")];
+      const visible = cards.filter((card) => {
+        if (lane === "all") return true;
+        return (card.dataset.lanes ?? "").split(/\s+/).includes(lane);
+      }).length;
+      if (!status) return;
+      const label = selected?.labels?.[0]?.textContent?.trim() || "All";
+      status.textContent =
+        lane === "all"
+          ? `Showing all ${cards.length} projects.`
+          : `Showing ${visible} ${visible === 1 ? "project" : "projects"} for ${label}.`;
+    };
+    browser.addEventListener("change", onChange);
+    return () => browser.removeEventListener("change", onChange);
+  }, []);
+
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-heading">
       <div className="section-label">
@@ -155,19 +190,41 @@ export function Projects() {
       </div>
       <div className="section-body">
         <p className="intro">
-          A mix of end-to-end analytics projects and software builds — from raw data to
-          insight to a decision, or from an idea to an app someone can open.
+          Analytics, apps, AI and automation, and classroom tools. Choose a filter, or leave
+          All selected to see every project.
         </p>
-        <div className="project-list">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <fieldset className="project-browser" ref={browserRef}>
+          <legend className="sr-only">Filter projects</legend>
+          {projectLanes.map((lane) => (
+            <input
+              key={lane.id}
+              className="sr-only"
+              type="radio"
+              name="project-lane"
+              id={`lane-${lane.id}`}
+              value={lane.id}
+              defaultChecked={lane.id === "all"}
+            />
           ))}
-        </div>
-        <div className="cases">
-          {projects.map((project) => (
-            <CaseStudy key={project.id} project={project} />
-          ))}
-        </div>
+          <div className="filters">
+            {projectLanes.map((lane) => (
+              <label key={lane.id} htmlFor={`lane-${lane.id}`}>
+                {lane.label}
+              </label>
+            ))}
+          </div>
+          <p className="sr-only" data-filter-status aria-live="polite" />
+          <div className="project-list">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+          <div className="cases">
+            {projects.map((project) => (
+              <CaseStudy key={project.id} project={project} />
+            ))}
+          </div>
+        </fieldset>
       </div>
     </section>
   );

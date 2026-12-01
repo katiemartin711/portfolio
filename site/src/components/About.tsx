@@ -10,10 +10,13 @@ export function About() {
         {profile.about.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <h3 className="subhead">What I bring</h3>
-        <ul className="plain-list">
+        <h3 className="subhead">How I work</h3>
+        <ul className="work-list">
           {profile.strengths.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item.title}>
+              <h4>{item.title}</h4>
+              <p>{item.detail}</p>
+            </li>
           ))}
         </ul>
       </div>

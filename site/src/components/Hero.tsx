@@ -4,9 +4,9 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="hero-copy">
-        <p className="eyebrow">{profile.role}</p>
         <h1 id="hero-heading">{profile.name}</h1>
-        <p className="lede">{profile.lede}</p>
+        <p className="lede">{profile.headline}</p>
+        <p className="areas">{profile.areas}</p>
         <p className="meta">
           <span>{profile.location}</span>
           <span aria-hidden="true">·</span>
@@ -31,7 +31,7 @@ export function Hero() {
           width={1200}
           height={1600}
         />
-        <figcaption>Hutto, Texas · open to remote roles</figcaption>
+        <figcaption>Hutto, Texas · open to remote, full-time roles</figcaption>
       </figure>
     </section>
   );
