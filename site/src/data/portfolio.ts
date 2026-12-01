@@ -14,7 +14,7 @@ export const profile = {
   about: [
     "I've taught for about 10 years, and I still do. I am a middle school science teacher and PLC Lead at Hutto ISD, and I have also taught middle school social studies, plus 1st and 4th grade. A lot of that work is problem solving with data. In schools we call it data-driven instruction: collecting assessment results, spotting who needs a different next step, and turning the numbers into a plan people can follow.",
     "I build software at the same time. I am a part-time Software Engineer at Athletic Insights, doing QA and app development on a mobile fitness app. Before that I was a Software Engineer Contractor at Polygrok, triaging bugs and writing end-to-end tests.",
-    "When Hutto ISD rolled out MagicSchool AI, there was no training. I figured out the custom chatbot feature, then built an AI tutor that quizzes students, evaluates open-ended responses, and gives real-time feedback. I trained coworkers on it and shared my prompt and system instructions so they could use the same approach.",
+    "When Hutto ISD rolled out MagicSchool AI, the tool arrived before formal training was available. Sometimes training doesn't come right away. I dug in, figured out the custom chatbot feature, and built an AI tutor that quizzes students, evaluates open-ended responses, and gives real-time feedback. I helped coworkers get started and shared my prompt and system instructions so they could use the same approach. The district provided training the next school year.",
   ],
   strengths: [
     {
@@ -526,7 +526,7 @@ export const projects: Project[] = [
     kind: "AI & Automation",
     lanes: ["ai", "teaching"],
     summary:
-      "When Hutto ISD rolled out MagicSchool AI with no training, I figured out the custom chatbot feature and built an AI tutor for my students. It quizzes them, evaluates open-ended responses, and gives real-time feedback. I then trained coworkers and shared the prompt and system instructions.",
+      "When Hutto ISD rolled out MagicSchool AI, the tool arrived before formal training was available. I dug in, figured out the custom chatbot feature, and built an AI tutor for my students. It quizzes them, evaluates open-ended responses, and gives real-time feedback. I helped coworkers get started and shared the prompt and system instructions. The district provided training the next school year.",
     tags: ["Custom chatbot", "Prompt design", "System instructions"],
     stats: [],
     links: [],
@@ -534,13 +534,13 @@ export const projects: Project[] = [
       {
         heading: "The problem",
         paragraphs: [
-          "Hutto ISD rolled out MagicSchool AI without training on how to use it. Teachers had a new district tool and no guidance on the custom chatbot feature.",
+          "MagicSchool AI arrived before formal training was available. Sometimes training doesn't come right away, so teachers had the tool, including the custom chatbot feature, before a formal session on how to use it. The district provided training the next school year.",
         ],
       },
       {
         heading: "What I built",
         paragraphs: [
-          "I figured out the custom chatbot feature on my own and built an AI tutor for my classes. Students take quizzes in it. The tutor evaluates open-ended responses and gives real-time feedback.",
+          "I dug in and figured out the custom chatbot feature, then built an AI tutor for my classes. Students take quizzes in it. The tutor evaluates open-ended responses and gives real-time feedback.",
         ],
       },
       {
